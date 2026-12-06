@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/xc/Documents/Space%20Universe/rentspaces-app/src/app/error.tsx"],"sourcesContent":["\"use client\";\nexport default function ErrorPage({ reset }: { error: Error; reset: () => void }) {\n  return (\n    <div className=\"mx-auto max-w-xl px-4 py-24 text-center\">\n      <h1 className=\"text-3xl font-bold text-brand-800\">Something went wrong</h1>\n      <p className=\"mt-2 text-muted\">We couldn&apos;t load this page. Please try again in a moment.</p>\n      <button onClick={reset} className=\"mt-6 rounded-lg bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700\">Try again</button>\n    </div>\n  );\n}\n"],"names":["ErrorPage","reset","className","onClick"],"mappings":";;;;;AAAA;;AACe,SAASA,UAAU,EAAEC,KAAK,EAAuC;IAC9E,qBACE,6LAAC;QAAIC,WAAU;;0BACb,6LAAC;gBAAGA,WAAU;0BAAoC;;;;;;0BAClD,6LAAC;gBAAEA,WAAU;0BAAkB;;;;;;0BAC/B,6LAAC;gBAAOC,SAASF;gBAAOC,WAAU;0BAA+F;;;;;;;;;;;;AAGvI;KARwBF"}}]
+}
