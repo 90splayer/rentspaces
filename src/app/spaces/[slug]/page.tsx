@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { cache } from "react";
 import { AvailabilityPicker } from "@/components/AvailabilityPicker";
 import { Gallery } from "@/components/Gallery";
+import { JsonLd } from "@/components/JsonLd";
+import { getSiteEnv } from "@/server/env";
 import { getSpace } from "@/server/marketplace/service";
+import { spaceJsonLd } from "@/server/marketplace/seo";
+import { citySlug, idFromSegment, spacePath } from "@/lib/slug";
 import { getCurrentUser } from "@/server/auth/session";
 import { clock, durationLabel, naira, typeLabel, WEEKDAYS } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
-const load = cache((id: string) => getSpace(id));
+const load = cache(async (segment: string) => {
+  const id = idFromSegment(segment);
+  return id ? getSpace(id) : null;
+});
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const s = await load((await params).id);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const s = await load((await params).slug);
   if (!s) return { title: "Space not found", robots: { index: false } };
   const place = [s.city, s.state].filter(Boolean).join(", ");
   const description = (s.shortDescription || s.description || `${typeLabel(s.spaceType)} for up to ${s.capacity} people`).slice(0, 160);
   return {
     title: `${s.name}${place ? `, ${place}` : ""}`,
     description,
-    alternates: { canonical: `/spaces/${s.id}` },
-    openGraph: { title: s.name, description, images: s.images[0] ? [s.images[0].large] : undefined },
+    alternates: { canonical: spacePath(s.id, s.name) },
+    openGraph: { title: s.name, description, url: spacePath(s.id, s.name), type: "website", images: s.images[0] ? [s.images[0].large] : undefined },
   };
 }
 
@@ -36,15 +43,26 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-export default async function SpacePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
-  const s = await load((await params).id);
+export default async function SpacePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
+  const segment = (await params).slug;
+  const s = await load(segment);
   if (!s) notFound();
   const [user, sp] = await Promise.all([getCurrentUser(), searchParams]);
+  // Old or hand-typed addresses (bare id, stale name) go to the one canonical address, keeping any chosen date and time.
+  const canonical = spacePath(s.id, s.name);
+  if (decodeURIComponent(segment) !== canonical.slice("/spaces/".length)) {
+    const qs = new URLSearchParams(Object.entries(sp).filter((e): e is [string, string] => typeof e[1] === "string")).toString();
+    permanentRedirect(qs ? `${canonical}?${qs}` : canonical);
+  }
   const place = [s.address, s.city, s.state && s.state !== s.city ? s.state : null].filter(Boolean).join(", ");
   const hours = hoursSummary(s.weekly);
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-      <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link href="/spaces" className="hover:text-brand-800 hover:underline">← All spaces</Link></nav>
+      <JsonLd data={spaceJsonLd(getSiteEnv().APP_URL, s)} />
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
+        <Link href="/spaces" className="hover:text-brand-800 hover:underline">All spaces</Link>
+        {s.city && citySlug(s.city) && <><span aria-hidden>/</span><Link href={`/spaces/in/${citySlug(s.city)}`} className="hover:text-brand-800 hover:underline">{s.city}</Link></>}
+      </nav>
       <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_24rem]">
         <div>
           <Gallery images={s.images} name={s.name} />

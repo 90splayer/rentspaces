@@ -1,3 +1,4 @@
+import { spacePath } from "@/lib/slug";
 import Link from "next/link";
 import type { SpaceCard as Card } from "@/server/marketplace/service";
 import { naira, typeLabel } from "@/lib/format";
@@ -17,7 +18,7 @@ export function SpaceCardView({ s, priority = false }: { s: Card; priority?: boo
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="text-base font-semibold text-brand-800">
-          <Link href={`/spaces/${s.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-2xl">{s.name}</Link>
+          <Link href={spacePath(s.id, s.name)} className="after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-2xl">{s.name}</Link>
         </h3>
         <p className="mt-0.5 text-sm text-muted">{s.businessName}{place ? ` · ${place}` : ""}</p>
         {s.shortDescription && <p className="mt-2 line-clamp-2 text-sm text-brand-600">{s.shortDescription}</p>}

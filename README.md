@@ -1,4 +1,4 @@
-# RentSpaces marketplace (rentspaces.app)
+# Rent Spaces marketplace (rentspaces.app)
 
 Next.js 16 / React 19 / Tailwind 4. Separate app, shared PostgreSQL database with Spacity.
 
@@ -30,3 +30,7 @@ Renters use the shared `users` table (one account for Spacity and RentSpaces). E
 
 ## Not built yet
 Online payments (Paystack/Flutterwave), reviews, saved spaces, SEO landing pages per area.
+
+## Search engines
+
+Spaces are served from `/spaces/<name>-<id>` (old addresses redirect), with `/spaces/in/<city>` and `/spaces/type/<type>` landing pages, JSON-LD and a sitemap built from live spaces. Filtered search views are `noindex`. Needs Spacity migration 0022.

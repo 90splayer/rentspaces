@@ -1,3 +1,4 @@
+import { spacePath } from "@/lib/slug";
 import Link from "next/link";
 import type { MyRequest } from "@/server/marketplace/requests";
 import { describeStatus } from "@/lib/request-status";
@@ -14,7 +15,7 @@ export function RequestItem({ r }: { r: MyRequest }) {
     <article className="rounded-2xl border border-line bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold text-brand-800">{r.live ? <Link href={`/spaces/${r.spaceId}`} className="hover:underline">{r.spaceName}</Link> : r.spaceName}</h3>
+          <h3 className="text-base font-semibold text-brand-800">{r.live ? <Link href={spacePath(r.spaceId, r.spaceName)} className="hover:underline">{r.spaceName}</Link> : r.spaceName}</h3>
           <p className="text-sm text-muted">{r.businessName} · {typeLabel(r.spaceType)}{r.city ? ` · ${r.city}` : ""}</p>
         </div>
         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${TONE[st.tone]}`}>{st.label}</span>

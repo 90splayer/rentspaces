@@ -113,7 +113,7 @@ export async function getSpace(id: string, opts: { now?: number } = {}): Promise
   };
 }
 
-export async function listSpaceIds(): Promise<{ id: string; updatedAt: string }[]> {
+export async function listSpaceIds(): Promise<{ id: string; name: string; updatedAt: string }[]> {
   return callFn("mp_space_ids()", []);
 }
 

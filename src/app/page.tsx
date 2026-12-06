@@ -1,12 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchForm } from "@/components/SearchForm";
 import { SpaceCardView } from "@/components/SpaceCard";
 import { getFacets, searchSpaces, type Facets, type SearchResult } from "@/server/marketplace/service";
 import { parseSearch } from "@/server/marketplace/params";
 import { SPACE_TYPES } from "@/lib/format";
+import { typeSlug } from "@/lib/slug";
+import { JsonLd } from "@/components/JsonLd";
 import { getSiteEnv } from "@/server/env";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const EMPTY: Facets = { total: 0, cities: [], types: [], priceMinMinor: null, priceMaxMinor: null };
 
@@ -20,8 +24,13 @@ export default async function Home() {
   }
   const spacity = getSiteEnv().SPACITY_URL;
   const types = SPACE_TYPES.filter((t) => facets.types.some((x) => x.type === t.value));
+  const site = getSiteEnv().APP_URL;
   return (
     <>
+      <JsonLd data={[
+        { "@context": "https://schema.org", "@type": "Organization", name: "RentSpaces", url: site, logo: `${site}/logo.png` },
+        { "@context": "https://schema.org", "@type": "WebSite", name: "RentSpaces", url: site, inLanguage: "en-NG" },
+      ]} />
       <section className="bg-brand-800 text-white">
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
           <p className="text-sm font-semibold uppercase tracking-widest text-accent-400">Lagos · by the hour</p>
@@ -31,7 +40,7 @@ export default async function Home() {
           {types.length > 0 && (
             <ul className="mt-5 flex flex-wrap gap-2" aria-label="Popular types">
               {types.map((t) => (
-                <li key={t.value}><Link href={`/spaces?type=${t.value}`} className="inline-block rounded-full border border-brand-500 px-3.5 py-1.5 text-sm text-brand-100 hover:border-accent-400 hover:text-white">{t.label}</Link></li>
+                <li key={t.value}><Link href={`/spaces/type/${typeSlug(t.value)}`} className="inline-block rounded-full border border-brand-500 px-3.5 py-1.5 text-sm text-brand-100 hover:border-accent-400 hover:text-white">{t.label}</Link></li>
               ))}
             </ul>
           )}
