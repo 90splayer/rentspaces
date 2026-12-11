@@ -101,7 +101,7 @@ describe("confirming and signing in", () => {
     expect(await fail(signIn({ email: "ngozi@example.com", password: PW }, IP))).toMatchObject({ code: "INVALID" });
   });
 
-  it("one account works on Spacity and RentSpaces: an existing Spacity user signs in with their password", async () => {
+  it("one account works on Spacity and Rent Spaces: an existing Spacity user signs in with their password", async () => {
     const { hashPassword } = await import("@/server/security");
     await q("INSERT INTO users (email, full_name, password_hash, email_verified_at) VALUES ('owner@venue.test', 'Venue Owner', $1, now())", [await hashPassword(PW)]);
     expect(await signIn({ email: "owner@venue.test", password: PW }, IP)).toMatchObject({ userId: expect.any(String) });
@@ -114,7 +114,7 @@ describe("forgotten passwords", () => {
     await confirmEmail(tokenFrom(/verify\?token=([\w-]+)/));
     testOutbox.clear();
     await forgotPassword("ngozi@example.com", IP);
-    expect(testOutbox.last()!.subject).toMatch(/Reset your RentSpaces password/);
+    expect(testOutbox.last()!.subject).toMatch(/Reset your Rent Spaces password/);
     const token = tokenFrom(/reset\?token=([\w-]+)/);
     expect(await resetPassword(token, "BrandNewPass77")).toBe(true);
     expect(await resetPassword(token, "BrandNewPass78")).toBe(false); // used

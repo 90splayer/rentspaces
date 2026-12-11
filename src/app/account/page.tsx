@@ -19,7 +19,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const history = requests.filter((r) => !describeStatus(r).active);
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      {sp.welcome && <p role="status" className="mb-6 rounded-lg border border-ok/30 bg-ok-soft px-4 py-3 text-sm text-ok">Your email is confirmed. Welcome to RentSpaces, {user.fullName.split(" ")[0]}.</p>}
+      {sp.welcome && <p role="status" className="mb-6 rounded-lg border border-ok/30 bg-ok-soft px-4 py-3 text-sm text-ok">Your email is confirmed. Welcome to Rent Spaces, {user.fullName.split(" ")[0]}.</p>}
       <h1 className="text-3xl font-bold tracking-tight text-brand-800">My requests</h1>
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-8">

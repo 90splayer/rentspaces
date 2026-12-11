@@ -54,7 +54,7 @@ export function spaceJsonLd(base: string, s: SpaceDetail) {
       offeredBy: { "@type": "Organization", name: s.business.name },
     },
   };
-  const crumbs = breadcrumbs(base, [["RentSpaces", "/"], ["Spaces", "/spaces"], ...(s.city ? ([[s.city, `/spaces/in/${citySlug(s.city)}`]] as [string, string][]) : []), [s.name, spacePath(s.id, s.name)]]);
+  const crumbs = breadcrumbs(base, [["Rent Spaces", "/"], ["Spaces", "/spaces"], ...(s.city ? ([[s.city, `/spaces/in/${citySlug(s.city)}`]] as [string, string][]) : []), [s.name, spacePath(s.id, s.name)]]);
   return [place, crumbs];
 }
 

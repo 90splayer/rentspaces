@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* RentSpaces palette: midnight navy + orange on warm cream. */
+  /* Rent Spaces palette: midnight navy + orange on warm cream. */
   --color-brand-50: #f6f3ec;
   --color-brand-100: #ebe5d8;
   --color-brand-200: #d9d1bf;

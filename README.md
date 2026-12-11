@@ -26,7 +26,7 @@ is a copy of Spacity's pure modules, so renters see exactly the free times the v
 `/signup`, `/signin`, `/verify`, `/forgot`, `/reset`, `/account` (my requests, cancel, details), `/api/spaces/[id]/slots`, `sitemap.xml`, `robots.txt`.
 
 ## Accounts and requests
-Renters use the shared `users` table (one account for Spacity and RentSpaces). Email must be confirmed before sign-in; the emailed link only opens a page, and a button click confirms it. A request lands in the venue's Requests inbox in Spacity, marked "via RentSpaces". Nothing is reserved until the venue turns it into a booking; renters pay the venue directly.
+Renters use the shared `users` table (one account for Spacity and Rent Spaces). Email must be confirmed before sign-in; the emailed link only opens a page, and a button click confirms it. A request lands in the venue's Requests inbox in Spacity, marked "via Rent Spaces". Nothing is reserved until the venue turns it into a booking; renters pay the venue directly.
 
 ## Not built yet
 Online payments (Paystack/Flutterwave), reviews, saved spaces, SEO landing pages per area.

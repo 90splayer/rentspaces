@@ -28,8 +28,8 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={[
-        { "@context": "https://schema.org", "@type": "Organization", name: "RentSpaces", url: site, logo: `${site}/logo.png` },
-        { "@context": "https://schema.org", "@type": "WebSite", name: "RentSpaces", url: site, inLanguage: "en-NG" },
+        { "@context": "https://schema.org", "@type": "Organization", name: "Rent Spaces", url: site, logo: `${site}/logo.png` },
+        { "@context": "https://schema.org", "@type": "WebSite", name: "Rent Spaces", url: site, inLanguage: "en-NG" },
       ]} />
       <section className="bg-brand-800 text-white">
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
@@ -59,7 +59,7 @@ export default async function Home() {
         ) : (
           <div className="mt-6 rounded-2xl border border-dashed border-brand-200 bg-white p-8 text-center">
             <p className="text-lg font-semibold text-brand-800">The first venues are being approved right now.</p>
-            <p className="mx-auto mt-2 max-w-md text-sm text-muted">Own a space in Lagos? List it on RentSpaces and start getting booking requests.</p>
+            <p className="mx-auto mt-2 max-w-md text-sm text-muted">Own a space in Lagos? List it on Rent Spaces and start getting booking requests.</p>
             <a href={`${spacity}/register`} className="mt-5 inline-block rounded-lg bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">List your space</a>
           </div>
         )}
@@ -88,7 +88,7 @@ export default async function Home() {
         <div className="flex flex-col items-start justify-between gap-5 rounded-3xl bg-brand-800 p-8 text-white sm:flex-row sm:items-center sm:p-10">
           <div>
             <h2 className="text-2xl font-bold">Own a space? Fill your quiet hours.</h2>
-            <p className="mt-2 max-w-xl text-brand-100">Manage bookings, availability and payments in Spacity, then list on RentSpaces when you are ready. We review every listing before it goes live.</p>
+            <p className="mt-2 max-w-xl text-brand-100">Manage bookings, availability and payments in Spacity, then list on Rent Spaces when you are ready. We review every listing before it goes live.</p>
           </div>
           <a href={`${spacity}/register`} className="shrink-0 rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-white hover:bg-accent-600">Get started</a>
         </div>

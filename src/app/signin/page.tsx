@@ -18,7 +18,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<R
       <p className="mt-1 text-sm text-muted">Use the same account you have on Spacity, if you have one.</p>
       {sp.reset && <p role="status" className="mt-4 rounded-lg border border-ok/30 bg-ok-soft px-3 py-2 text-sm text-ok">Your password was changed. Sign in with the new one.</p>}
       <div className="mt-6 rounded-2xl border border-line bg-white p-6"><SignInForm next={next} /></div>
-      <p className="mt-4 text-center text-sm text-muted">New to RentSpaces? <Link href={`/signup?next=${encodeURIComponent(next)}`} className="font-medium text-accent-700 hover:underline">Create an account</Link></p>
+      <p className="mt-4 text-center text-sm text-muted">New to Rent Spaces? <Link href={`/signup?next=${encodeURIComponent(next)}`} className="font-medium text-accent-700 hover:underline">Create an account</Link></p>
     </div>
   );
 }

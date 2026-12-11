@@ -22,7 +22,7 @@ export async function Landing({ kind, name, path, facets, page }: { kind: "city"
     : facets.cities.filter((c) => citySlug(c.city)).map((c) => ({ href: `/spaces/in/${citySlug(c.city)}`, label: c.city, n: c.count }));
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <JsonLd data={[...listJsonLd(base, copy.heading, path, result.rows), breadcrumbs(base, [["RentSpaces", "/"], ["Spaces", "/spaces"], [copy.heading, path]])]} />
+      <JsonLd data={[...listJsonLd(base, copy.heading, path, result.rows), breadcrumbs(base, [["Rent Spaces", "/"], ["Spaces", "/spaces"], [copy.heading, path]])]} />
       <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link href="/spaces" className="hover:text-brand-800 hover:underline">All spaces</Link> <span aria-hidden>/</span> <span>{kind === "city" ? name : typePlural(name)}</span></nav>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-brand-800 sm:text-4xl">{copy.heading}</h1>
       <p className="mt-3 max-w-2xl text-brand-600">

@@ -31,7 +31,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-brand-800 py-4 text-center text-xs text-brand-200">© {new Date().getFullYear()} RentSpaces. All rights reserved.</div>
+      <div className="border-t border-brand-800 py-4 text-center text-xs text-brand-200">© {new Date().getFullYear()} Rent Spaces. All rights reserved.</div>
     </footer>
   );
 }

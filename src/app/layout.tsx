@@ -6,9 +6,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 const base = process.env.APP_URL || "https://rentspaces.app";
 export const metadata: Metadata = {
   metadataBase: new URL(base),
-  title: { default: "RentSpaces — Find the right space. Book by the hour.", template: "%s · RentSpaces" },
+  title: { default: "Rent Spaces — Find the right space. Book by the hour.", template: "%s · Rent Spaces" },
   description: "Find meeting rooms, boardrooms, event halls, studios and desks in Lagos and book them by the hour, straight from the venue.",
-  openGraph: { siteName: "RentSpaces", type: "website", locale: "en_NG" },
+  openGraph: { siteName: "Rent Spaces", type: "website", locale: "en_NG" },
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#141c33" };

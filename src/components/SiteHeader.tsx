@@ -5,7 +5,7 @@ import { SignOutButton } from "./forms";
 
 export function Logo({ light = false, className = "h-11" }: { light?: boolean; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element -- a small static brand image
-  return <img src={light ? "/logo-white.png" : "/logo.png"} alt="RentSpaces" className={`${className} w-auto`} />;
+  return <img src={light ? "/logo-white.png" : "/logo.png"} alt="Rent Spaces" className={`${className} w-auto`} />;
 }
 
 export async function SiteHeader() {
@@ -14,7 +14,7 @@ export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="RentSpaces home" className="shrink-0"><Logo /></Link>
+        <Link href="/" aria-label="Rent Spaces home" className="shrink-0"><Logo /></Link>
         <nav aria-label="Main" className="flex items-center gap-1 text-sm font-medium sm:gap-3">
           <Link href="/spaces" className="whitespace-nowrap rounded-lg px-2 py-2 text-brand-700 hover:bg-brand-100 sm:px-3">Browse</Link>
           <Link href="/#how" className="hidden rounded-lg px-3 py-2 text-brand-700 hover:bg-brand-100 sm:block">How it works</Link>

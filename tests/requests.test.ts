@@ -51,7 +51,7 @@ describe("sending a request", () => {
     expect((row!.starts_at as Date).toISOString()).toBe("2099-01-05T13:00:00.000Z");
 
     const mail = testOutbox.all();
-    const toVenue = mail.filter((m) => /New RentSpaces request/.test(m.subject));
+    const toVenue = mail.filter((m) => /New Rent Spaces request/.test(m.subject));
     expect(toVenue.length).toBeGreaterThanOrEqual(1);
     expect(toVenue[0]!.text).toContain(`https://spacity.test/b/${b}/requests`);
     expect(toVenue[0]!.text).toContain("Team workshop");
